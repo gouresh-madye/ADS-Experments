@@ -303,7 +303,7 @@ def clustering_experiment(df):
     return cluster_df, X_cluster, cluster_labels, cluster_metrics, inertias, K_range
 
 def create_visualizations(results, confusion_matrices, reg_results, predictions, 
-                         cluster_metrics, cluster_labels, X_cluster, inertias, K_range):
+                         cluster_metrics, cluster_labels, X_cluster, inertias, K_range, y_test_r):
     """Create comprehensive visualizations"""
     print("\n" + "=" * 60)
     print("7. CREATING VISUALIZATIONS")
@@ -468,8 +468,9 @@ def answer_key_questions(clf_summary, reg_summary, cluster_metrics):
     
     if cluster_metrics:
         print("\n5. Which clustering algorithm produced the highest Silhouette Score? What does that mean?")
-        best_cluster = cluster_metrics['Silhouette Score'].idxmax()
-        sil_score = cluster_metrics.loc[best_cluster, 'Silhouette Score']
+        # Find best clustering algorithm from dictionary
+        best_cluster = max(cluster_metrics.keys(), key=lambda k: cluster_metrics[k]['Silhouette Score'])
+        sil_score = cluster_metrics[best_cluster]['Silhouette Score']
         print(f"   Answer: {best_cluster} achieved the highest Silhouette Score ({sil_score:.4f})")
         print("   This indicates better-defined clusters with appropriate separation and cohesion.")
         
@@ -546,7 +547,7 @@ def main():
     
     # Step 7: Create visualizations
     create_visualizations(results, confusion_matrices, reg_results, predictions, 
-                         cluster_metrics, cluster_labels, X_cluster, inertias, K_range)
+                         cluster_metrics, cluster_labels, X_cluster, inertias, K_range, y_test_r)
     
     # Step 8: Generate summary report
     clf_summary, reg_summary, cluster_metrics_df = generate_summary_report(
