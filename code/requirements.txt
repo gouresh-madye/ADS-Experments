@@ -1,0 +1,21 @@
+# Requirements for ADS Experiments
+# Performance Evaluation Metrics and SMOTE Experiments
+
+# Core Data Science Libraries
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Machine Learning - Scikit-learn
+scikit-learn>=1.3.0
+
+# Imbalanced Learning for SMOTE
+imbalanced-learn>=0.10.0
+
+# Optional: XGBoost for advanced models (used in some experiments)
+xgboost>=1.7.0
+
+# Utilities
+collections
+warnings
