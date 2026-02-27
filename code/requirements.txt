@@ -15,7 +15,3 @@ imbalanced-learn>=0.10.0
 
 # Optional: XGBoost for advanced models (used in some experiments)
 xgboost>=1.7.0
-
-# Utilities
-collections
-warnings

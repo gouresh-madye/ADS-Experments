@@ -40,7 +40,7 @@ def load_and_explore_data():
     print("1. DATA LOADING AND EXPLORATION")
     print("=" * 60)
     
-    df = pd.read_csv("data/Big_Cities_Health_Data_Inventory.csv")
+    df = pd.read_csv("../data/Big_Cities_Health_Data_Inventory.csv")
     
     print(f"Dataset Shape: {df.shape}")
     print(f"\nData Types:")
@@ -318,7 +318,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
     plt.xticks(rotation=15)
     plt.legend(loc='lower right')
     plt.tight_layout()
-    plt.savefig('classification_performance_comparison.png', dpi=300, bbox_inches='tight')
+    plt.savefig('../output/classification_performance_comparison.png', dpi=300, bbox_inches='tight')
     plt.show()
     
     # 2. Confusion Matrices
@@ -333,7 +333,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
         axes[idx].set_title(f"Confusion Matrix — {name}")
     
     plt.tight_layout()
-    plt.savefig('confusion_matrices.png', dpi=300, bbox_inches='tight')
+    plt.savefig('../output/confusion_matrices.png', dpi=300, bbox_inches='tight')
     plt.show()
     
     # 3. Regression Actual vs Predicted
@@ -350,7 +350,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
         axes[idx].grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig('regression_actual_vs_predicted.png', dpi=300, bbox_inches='tight')
+    plt.savefig('../output/regression_actual_vs_predicted.png', dpi=300, bbox_inches='tight')
     plt.show()
     
     # 4. Elbow Method
@@ -360,7 +360,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
     plt.ylabel("Inertia (Within-cluster SSE)")
     plt.title("Elbow Method — Optimal K", fontsize=14, fontweight='bold')
     plt.grid(True, alpha=0.3)
-    plt.savefig('elbow_method.png', dpi=300, bbox_inches='tight')
+    plt.savefig('../output/elbow_method.png', dpi=300, bbox_inches='tight')
     plt.show()
     
     # 5. Clustering PCA Visualization
@@ -379,7 +379,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
         plt.colorbar(scatter, ax=axes[idx], label='Cluster')
     
     plt.tight_layout()
-    plt.savefig('pca_cluster_visualization.png', dpi=300, bbox_inches='tight')
+    plt.savefig('../output/pca_cluster_visualization.png', dpi=300, bbox_inches='tight')
     plt.show()
     
     # 6. Clustering Metrics Comparison
@@ -398,7 +398,7 @@ def create_visualizations(results, confusion_matrices, reg_results, predictions,
             axes[idx].tick_params(axis='x', rotation=15)
         
         plt.tight_layout()
-        plt.savefig('clustering_metrics_comparison.png', dpi=300, bbox_inches='tight')
+        plt.savefig('../output/clustering_metrics_comparison.png', dpi=300, bbox_inches='tight')
         plt.show()
 
 def generate_summary_report(results, reg_results, cluster_metrics):
@@ -495,18 +495,18 @@ def save_results(clf_summary, reg_summary, cluster_metrics, df):
     print("=" * 60)
     
     # Save cleaned dataset
-    df.to_csv('cleaned_health_data.csv', index=False)
+    df.to_csv('../data/cleaned_health_data.csv', index=False)
     print("✓ Saved cleaned dataset: cleaned_health_data.csv")
     
     # Save metric tables
-    clf_summary.to_csv('classification_metrics.csv')
+    clf_summary.to_csv('../output/classification_metrics.csv')
     print("✓ Saved classification metrics: classification_metrics.csv")
     
-    reg_summary.to_csv('regression_metrics.csv')
+    reg_summary.to_csv('../output/regression_metrics.csv')
     print("✓ Saved regression metrics: regression_metrics.csv")
     
     if cluster_metrics:
-        pd.DataFrame(cluster_metrics).T.to_csv('clustering_metrics.csv')
+        pd.DataFrame(cluster_metrics).T.to_csv('../output/clustering_metrics.csv')
         print("✓ Saved clustering metrics: clustering_metrics.csv")
     
     print("\n📊 All visualizations saved as PNG files:")
